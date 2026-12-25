@@ -31,7 +31,7 @@ function showAboutText(event) {
 
 async function getAutoCompleteSuggestions(searchTerm) {
   const response = await fetch(
-    `https://rae-dev.com/api/getGoogleSearchAutocomplete?search=${searchTerm}`,
+    `/api/suggest?search=${encodeURIComponent(searchTerm)}`,
   );
   return await response.json();
 }
