@@ -35,12 +35,16 @@ export async function GET(request) {
   try {
     const response = await fetch(url, { signal: AbortSignal.timeout(3000) });
     if (!response.ok) {
+      console.error(`Google suggestions failed: HTTP ${response.status}`);
       return reply([], 502);
     }
     // The body is ["search term", ["suggestion", ...], ...].
     const [, suggestions] = await response.json();
     return reply(suggestions, 200, 3600);
-  } catch {
+  } catch (error) {
+    // Log the error's name only: a parse error message can quote the response,
+    // which includes the search text.
+    console.error(`Google suggestions failed: ${error.name}`);
     return reply([], 502);
   }
 }

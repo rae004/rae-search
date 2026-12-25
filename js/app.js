@@ -30,10 +30,19 @@ function showAboutText(event) {
 }
 
 async function getAutoCompleteSuggestions(searchTerm) {
-  const response = await fetch(
-    `/api/suggest?search=${encodeURIComponent(searchTerm)}`,
-  );
-  return await response.json();
+  // Suggestions are optional, so any failure just means an empty list.
+  try {
+    const response = await fetch(
+      `/api/suggest?search=${encodeURIComponent(searchTerm)}`,
+    );
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    return await response.json();
+  } catch (error) {
+    console.warn('Search suggestions unavailable:', error);
+    return { results: [] };
+  }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
