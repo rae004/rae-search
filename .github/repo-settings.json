@@ -1,0 +1,7 @@
+{
+  "required_status_checks": ["title / Conventional title"],
+  "labels": [
+    { "name": "dependencies", "color": "0366d6", "description": "Dependency update" },
+    { "name": "ci", "color": "bfd4f2", "description": "Workflows and GitHub Actions" }
+  ]
+}
