@@ -35,8 +35,12 @@ async function getAutoCompleteSuggestions(searchTerm) {
     const response = await fetch(
       `/api/suggest?search=${encodeURIComponent(searchTerm)}`,
     );
-    return response.ok ? await response.json() : { results: [] };
-  } catch {
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    return await response.json();
+  } catch (error) {
+    console.warn('Search suggestions unavailable:', error);
     return { results: [] };
   }
 }
