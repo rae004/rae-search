@@ -1,0 +1,18 @@
+version: 2
+updates:
+  # The site has no packages; only its workflows have anything to update.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+    # The PR title becomes the squash commit, and release.yml reads its type.
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    labels:
+      - dependencies
+      - ci
